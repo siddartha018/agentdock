@@ -118,6 +118,8 @@ async def _eval(agent: str | None, update_baseline: bool, quiet: bool = False, p
     from agentdock.evals import gate, load_baseline, run_agent, save_baseline, save_results
     from agentdock.models import model_name
 
+import utils.transport
+import utils.session
     manifests = {m.name: m for m in discover()}
     names = [agent] if agent else list(manifests)
     unknown = [n for n in names if n not in manifests]
